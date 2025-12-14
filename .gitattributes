@@ -1,0 +1,6 @@
+# 让 skills/rules 在不同系统上保持一致
+# 推荐：Markdown 与 mdc 统一用 LF（跨平台最稳）
+*.md  text eol=lf
+*.mdc text eol=lf
+
+# 若你团队强制 Windows CRLF，可把上面 lf 改成 crlf

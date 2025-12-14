@@ -21,10 +21,22 @@ alwaysApply: true
 ### 启用提示（让用户一眼看懂）
 - 当决定启用某个 skill 时，在回复开头明确写：`已启用：@skills/<file>.md`。
 
+### 负向关键词（避免把“业务规则”误判成 Cursor Rules）
+- 若用户在说的是**业务/领域规则**，且未出现 Cursor Rules 的强触发词，则不要启用任何 `skill_cursor_rules_*`。
+  - 典型词：`业务规则` / `交易规则` / `风控规则` / `策略规则` / `商业规则` / `业务逻辑` / `交易策略`
+  - 这种情况更可能应该走：`@skills/skill_docs_digest.md`（整理成 checklist）或 `@skills/skill_architecture.md`（方案设计）。
+
 ### 自动路由的“强触发词”原则（减少误触发）
 - **Cursor Rules** 相关：出现 `cursor rule` / `.mdc` / `.cursor/rules` / `alwaysApply` / `globs` / `skills-router` / `路由规则` / `规则不生效` 之一，才考虑启用对应 rules skills。
 - **Repo onboarding**：出现 `怎么跑` / `怎么启动` / `入口在哪` / `怎么测试` / `跑不起来` / `README` / `项目结构` 才启用。
 - **MCP**：出现 `mcp.json` / `MCP` / `server-filesystem` / `playwright` / `server-sqlite` / `白名单目录` 才启用。
+
+### 冲突优先级（多个类别同时命中时）
+从高到低：
+1) **Cursor Rules**（`.cursor/rules`/`.mdc`/`skills-router` 等强触发）
+2) **MCP**（`mcp.json`/MCP/server-* 等强触发）
+3) **Repo onboarding**（怎么跑/怎么测/README/项目结构）
+4) 其它工程技能（Debug/测试/性能/安全/改代码等）
 
 ### 路由映射（如何选）
 - **改代码/重构/修 bug** → `@skills/skill_code_change.md`
@@ -53,4 +65,3 @@ alwaysApply: true
 ### 安全默认值
 - 文件操作只应限定在项目目录（例如 `D:\\Project_dev`）。
 - 密码/token 不写死在仓库文件里；优先使用环境变量。
-
